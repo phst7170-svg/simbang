@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   e.respondWith((async () => {
     const c = await caches.open(C), key = u.origin + u.pathname, hit = await c.match(key);
-    if (hit && u.pathname.includes('/fonts/')) return hit;
+    if (hit && /\/(fonts|ocr\/(?!scan))/.test(u.pathname)) return hit;
     const net = fetch(key, { cache: 'no-cache' }).then(r => { if (r.ok) return c.put(key, r.clone()).then(() => r); return r; });
     if (!hit) return net;
     e.waitUntil(net.catch(() => {}));
